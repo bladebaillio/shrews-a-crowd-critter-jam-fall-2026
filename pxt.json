@@ -1,0 +1,68 @@
+{
+    "name": "SHREW'S A CROWD (critter jam fall 2026)",
+    "description": "In SHREW'S A CROWD you play a momma shrew looking for her naughty children who have run away! In this game of ultimate hide-and-seek, see if you can find all your baby shrews and talk to friends along the way! Can you gather back all your children in time for Archie's Birthday Party?",
+    "dependencies": {
+        "device": "*",
+        "arcade-sprite-util": "github:jwunderl/arcade-sprite-util#v0.6.0",
+        "ragdoll extension": "github:bladebaillio/ragdoll-extension#db2b1e2873d3cf18fd8b24b3e02c65f6690518d2",
+        "Timers": "github:microsoft/arcade-timers#v1.1.0",
+        "soft body extension:": "github:bladebaillio/soft-body-extension#v0.4.0",
+        "project": "pkg:project.json",
+        "arcade-drawing-utils": "github:riknoll/arcade-drawing-utils#v0.1.2",
+        "image mapping": "github:bladebaillio/image-mapping#v0.0.1",
+        "arcade-tile-scanner": "github:riknoll/arcade-tile-scanner#v0.0.1",
+        "FastRandomBlocks": "github:UnsignedArduino/Fast-Random-Blocks#8c985a77e5c4278e43a7bc375db095c67afb58ed",
+        "arcade-custom-instruments": "github:riknoll/arcade-custom-instruments#6f81814d7d77a1ac7b97e4d631cbbc3654f2ec64",
+        "arcade-tile-util": "github:microsoft/arcade-tile-util#v1.2.0",
+        "Color Fading": "github:jwunderl/pxt-color#v0.2.3",
+        "shrewey (font)": "pub:62055-02091-83073-29835",
+        "settings-blocks": "github:microsoft/pxt-settings-blocks#v1.0.0",
+        "arcade-story": "github:microsoft/arcade-storytelling#v1.0.3"
+    },
+    "files": [
+        "main.blocks",
+        "main.ts",
+        "README.md",
+        "assets.json",
+        "tilemap.g.jres",
+        "tilemap.g.ts",
+        "images.g.jres",
+        "images.g.ts",
+        "project.json",
+        "copyaRotation.ts",
+        "easing.ts"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "targetVersions": {
+        "branch": "stable4.1",
+        "tag": "v4.1.32",
+        "commits": "https://github.com/microsoft/pxt-arcade/commits/d33d588c5969b2d378dfbd071a603c3f067e2b13",
+        "target": "4.1.32",
+        "pxt": "13.1.29",
+        "targetId": "arcade"
+    },
+    "supportedTargets": [
+        "arcade"
+    ],
+    "preferredEditor": "tsprj",
+    "palette": [
+        "#000000",
+        "#f5edba",
+        "#9d303b",
+        "#d26471",
+        "#e4943a",
+        "#c0c741",
+        "#647d34",
+        "#34859d",
+        "#17434b",
+        "#7ec4c1",
+        "#584563",
+        "#8c8fae",
+        "#3e2137",
+        "#d79b7d",
+        "#9a6348",
+        "#1f0e1c"
+    ]
+}
