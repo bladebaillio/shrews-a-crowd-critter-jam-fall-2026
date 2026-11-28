@@ -1746,17 +1746,7 @@ function backGameMenu() {
     if (menuScreen == "main") {
         return
     }
-    if (menuScreen == "alert") {
-        let returnToHubAfterAlert = menuAlertReturnsToHub
-        menuAlertReturnsToHub = false
-        if (returnToHubAfterAlert) {
-            menuScreen = ""
-            clearGameTextSprites()
-            returnToHub()
-        } else {
-            closeGameMenu()
-        }
-    } else if (menuScreen == "pauseOptions") {
+    if (menuScreen == "pauseOptions") {
         menuScreen = "pause"
         menuSelection = 0
     } else if (menuScreen == "pause") {
@@ -1877,24 +1867,7 @@ function drawGameMenu() {
         panel.fill(5)
         clearMenuCarousel()
         updateCreditsRoll()
-    } else if (menuScreen == "alert") {
-        clearMenuCarousel()
-        addGameText(menuAlertTitle, 0, 38, 15, 1, 150, false)
-        addGameText(menuAlertMessage, 0, 60, 15, 1, 150, false)
-        addGameText("B: CONTINUE", 0, 92, 15, 1, 150, false)
     }
-}
-function showFancyAlert(title: string, message: string, returnToHubAfter: boolean) {
-    menuAlertTitle = title
-    menuAlertMessage = message
-    menuAlertReturnsToHub = returnToHubAfter
-    menuOpenedFromGame = true
-    menuScreen = "alert"
-    if (mainMoverControl) {
-        mainMoverControl.setVelocity(0, 0)
-        controller.moveSprite(mainMoverControl, 0, 0)
-    }
-    setGameplaySpritesHidden(true)
 }
 function startGameFromTitle() {
     introMode = false
@@ -2830,7 +2803,6 @@ function nextLevel() {
     let spawnLocations = tiles.getTilesByType(assets.tile`myTile0`)
     if (spawnLocations.length == 0) {
         color.startFadeFromCurrent(color.originalPalette, 800)
-        showFancyAlert("Hub map", "Add a shrew start tile!", false)
         return
     }
     createMomShrew(spawnLocations[0], 30)
@@ -3030,7 +3002,6 @@ function startWorldGateUnlockPreview() {
         return
     }
     if (swampGateLocations.length == 0) {
-        showFancyAlert("World gate", "Add the Swamp entry tile!", false)
         return
     }
     gateAnimationPreviewActive = true
@@ -3046,7 +3017,6 @@ function playWorldGateUnlockAnimation() {
     if (gateLocations.length == 0) {
         worldGateAnimationActive = false
         pendingGateUnlockWorld = ""
-        showFancyAlert("World gate", "Add the next world's entry tile!", false)
         return
     }
     worldGateAnimationActive = true
@@ -3330,11 +3300,6 @@ function transitionHomeAndMainRoom(enteringHome: boolean) {
         if (spawnLocations.length == 0) {
             homeTransitionActive = false
             color.startFadeFromCurrent(color.originalPalette, 500)
-            showFancyAlert(
-                enteringHome ? "Home map" : "Main room",
-                enteringHome ? "Add a home exit tile!" : "Add a parent spawn tile!",
-                false
-            )
             return
         }
         createMomShrew(spawnLocations[0], enteringHome ? -30 : 30)
@@ -3449,7 +3414,6 @@ function chooseHomeBabyWanderTarget(state: HomeBabyState) {
         }
     })
 }
-//menuScreen == "shop"
 function randomHomeBabyEaseMode() {
     let mode = randint(0, 4)
     if (mode == 0) {
@@ -3667,7 +3631,7 @@ function getWorldCharacterDialog(characterName: string): CharacterDialogLine[] {
                 ["Mr Bear", "Hello again!"],
                 ["Mrs Shrew", "Hello, how are you?"],
                 ["Mr Bear", "Good, thanks! I'm just collecting some nice leaves for the party!"],
-                ["Mrs Shrew", "Cool! I'm collecting naughty children for the party!"],
+                ["Mrs Shrew", "Cool! I'm collecting my naughty lost children for the party!"],
                 ["Mr Bear", "I guess we share similar burdens! Ha Ha!"],
                 ["Mrs Shrew", ". . .", "mad"],
                 ["Mr Bear", "I guess mine isn't as serious.", "oh"],
@@ -4105,7 +4069,7 @@ controller.menu.onEvent(ControllerButtonEvent.Pressed, function () {
     if (endingMode || introMode || dialogActive || worldCompleteSequenceActive || newGameSlideshowActive ||
         homeTransitionActive || worldGateAnimationActive ||
         menuScreen == "main" || menuScreen == "pause" ||
-        menuScreen == "pauseOptions" || menuScreen == "alert") {
+        menuScreen == "pauseOptions") {
         return
     }
     menuReturnScreen = menuScreen
@@ -4205,19 +4169,16 @@ function loadActiveLevel() {
     lavaBlockedDY = 0
     let spawnLocations = tiles.getTilesByType(assets.tile`myTile0`)
     if (spawnLocations.length == 0) {
-        showFancyAlert(activeZoneName + " " + (levelCounter + 1), "Add a shrew start tile!", true)
         returnToHub()
         return
     }
     let babyLocations = tiles.getTilesByType(assets.tile`myTile1`)
     if (babyLocations.length != 5) {
-        showFancyAlert(activeZoneName + " " + (levelCounter + 1), "Add exactly 5 baby markers!", true)
         returnToHub()
         return
     }
     let tokenLocations = tiles.getTilesByType(assets.tile`coinTile`)
     if (tokenLocations.length != 1) {
-        showFancyAlert(activeZoneName + " " + (levelCounter + 1), "Add exactly 1 token marker!", true)
         returnToHub()
         return
     }
@@ -4292,7 +4253,6 @@ function returnToHub() {
     activeLevelTokens = []
     activeZoneName = ""
     pendingHomeTransition = ""
-    menuAlertReturnsToHub = false
     playLoopingMusic(song_slow)
     pendingZone = ""
     interactionMessage = ""
@@ -4303,7 +4263,6 @@ function returnToHub() {
     spawnSquirrelShop()
     let spawnLocations = tiles.getTilesByType(assets.tile`myTile0`)
     if (spawnLocations.length == 0) {
-        showFancyAlert("Hub map", "Add a shrew start tile!", false)
         return
     }
     createMomShrew(spawnLocations[0], 30)
@@ -4663,9 +4622,6 @@ let menuVolume = 128
 let menuOpenedFromGame = false
 let squirrelShopInputReadyAt = 0
 let menuPauseStartedAt = 0
-let menuAlertTitle = ""
-let menuAlertMessage = ""
-let menuAlertReturnsToHub = false
 let gameTextEntries: GameTextEntry[] = []
 let gameTextSprites: Sprite[] = []
 let gameTextKey = ""
