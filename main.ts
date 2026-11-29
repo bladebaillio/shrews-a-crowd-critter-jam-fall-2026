@@ -732,7 +732,8 @@ function outfitRecolorTarget(): number {
 }
 function getMomBodyImage(): Image {
     if (equippedOutfit == 0) {
-        return [assets.image`bigLeaf`, assets.image`bigLe`]._pickRandom()
+        return [assets.image`bigLeaf`, 
+        assets.image`bigLeaf2`]._pickRandom()
     } else if (equippedOutfit == 1) {
         return recolorShrewImage(assets.image`bodyRolly`, outfitRecolorTarget())
     } else if (equippedOutfit == 2) {
@@ -4758,7 +4759,7 @@ leafs = [
     assets.image`smallLeaf0`,
     assets.image`bigLeaf`,
     assets.image`smallLeaf1`,
-    assets.image`bigLe`
+    assets.image`bigLeaf2`
 ]
 leafsSwamp = [
     assets.image`smallLeaf0Swamp`,
